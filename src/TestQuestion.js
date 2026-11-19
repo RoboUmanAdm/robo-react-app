@@ -1,0 +1,34 @@
+import React, {Component} from "react";
+export class TestQuestion extends Component {
+    render() {
+        return (
+            <section 
+                className="flex flex-col w-1/2 
+                my-10 bg-gray-300 rounded-xl p-4" 
+                aria-labelledby={`question-title-${this.props.questionId}`}
+            >
+                <h2 className="text-center font-extrabold text-2xl" id={`question-title-${this.props.questionId}`}>
+                    Question #{this.props.questionId}: {this.props.questionText}
+                </h2>
+                <ul className="">
+                    {this.props.answers.map((answer, index) => (
+                        <li className="my-1" key={index}>
+                            <input
+                                type="radio"
+                                id={`question-${this.props.questionId}-answer-${index + 1}`}
+                                name={`question-${this.props.questionId}`}
+                                value={answer}
+                                className="mr-2 accent-violet-800"
+                            />
+                            <label htmlFor={`question-${this.props.questionId}-answer-${index + 1}`}>{answer}</label>
+                        </li>
+                    ))}
+                </ul>
+                <div className="flex flex-row justify-end items-end">
+                    <button className="text-right w-fit bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all" type="button">Submit answer</button>
+                </div>
+                </section>
+        );
+    }
+}
+export default TestQuestion;

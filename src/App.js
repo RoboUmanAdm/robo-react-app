@@ -1,23 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./Header";
+import Footer from "./Footer";
+import TestQuestion from "./TestQuestion";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Header/>
+      <main className="flex flex-col justify-center items-center">
+        <TestQuestion
+          questionId={1}
+          questionText="How much 12 greater than 2?"
+          answers={["2","3","10","8"]}
+        />
+        <TestQuestion
+          questionId={2}
+          questionText="How much 12 greater than 2?"
+          answers={["2","3","10","8"]}
+        />
+      </main>
+      <Footer/>
     </div>
   );
 }
