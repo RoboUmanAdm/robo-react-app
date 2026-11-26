@@ -7,6 +7,20 @@ export class TestQuestion extends Component {
                 my-10 bg-gray-300 rounded-xl p-4" 
                 aria-labelledby={`question-title-${this.props.questionId}`}
             >
+                <div className="flex flex-row justify-between items-center">
+                    <button 
+                        className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
+                        onClick={()=> this.props.previousQuestion()}
+                    >
+                        Previous
+                    </button>
+                    <button 
+                        className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
+                        onClick={()=> this.props.nextQuestion()}
+                    >
+                        Next
+                    </button>
+                </div>
                 <h2 className="text-center font-extrabold text-2xl" id={`question-title-${this.props.questionId}`}>
                     Question #{this.props.questionId}: {this.props.questionText}
                 </h2>
@@ -24,7 +38,8 @@ export class TestQuestion extends Component {
                         </li>
                     ))}
                 </ul>
-                <div className="flex flex-row justify-end items-end">
+                <div className="flex flex-row justify-between items-end">
+                    <button className="text-right w-fit bg-red-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-red-700 transition-all" type="button" onClick={()=> this.props.stopQuiz()}>Stop Quiz</button>
                     <button className="text-right w-fit bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all" type="button">Submit answer</button>
                 </div>
                 </section>
