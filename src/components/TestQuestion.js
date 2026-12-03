@@ -1,5 +1,20 @@
 import React, {Component} from "react";
 export class TestQuestion extends Component {
+    constructor(props) {
+        super(props);
+        this.addAnswer = this.addAnswer.bind(this);
+        this.state = {
+            selectedAnswer: [],
+        };
+    }
+    
+    addAnswer(e) {
+        this.setState((prev) =>{
+            prev.userAnswers[this.props.questionId-1] = e.target.value;
+            return prev;
+        });
+    }
+
     render() {
         return (
             <section 
