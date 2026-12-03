@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import TestQuestion from "./TestQuestion";
 import StartQuiz from "./StartQuiz";
 import React, { Component } from "react";
+import QuizResults from "./QuizResults";
 
 export class App extends Component {
   constructor(props){
@@ -10,11 +11,14 @@ export class App extends Component {
     this.state = {
       isQuizStarted: false,
       questionNumber: 0,
+      userAnswers: [],
+      showResults: false,
     };
     this.startQuiz = this.startQuiz.bind(this);
     this.nextQuestion = this.nextQuestion.bind(this);
     this.previousQuestion = this.previousQuestion.bind(this);
     this.stopQuiz = this.stopQuiz.bind(this);
+    this.tryAgain = this.tryAgain.bind(this);
   }
 
   startQuiz(){
@@ -39,16 +43,28 @@ export class App extends Component {
     }
   }
 
-  stopQuiz(){
+  stopQuiz(answers){
     this.setState({
       isQuizStarted: false,
       questionNumber: 0,
+      userAnswers: answers,
+      showResults: true,
+    })
+  }
+
+  tryAgain(){
+    this.setState({
+      isQuizStarted: false,
+      questionNumber: 0,
+      userAnswers: [],
+      showResults: false,
     })
   }
 
   quiz1 = {
     quizName: "MATH test",
     quizDescription: "Test ur MATH knowledge",
+    time: 300,
     questions: [
       {
         questionId: 1,
@@ -86,15 +102,23 @@ export class App extends Component {
             previousQuestion={this.previousQuestion}
             stopQuiz={this.stopQuiz}
             count={this.quiz1.questions.length}
+            time={this.quiz1.time}
+          />
+        ) : this.state.showResults ? (
+          <QuizResults
+            quizName={this.quiz1.quizName}
+            result={this.state.userAnswers.length}
+            count={this.quiz1.questions.length}
+            tryAgain={this.tryAgain}
           />
         ) : (
           <StartQuiz
-            name="HTML test"
-            description="Test ur HTML knowledge"
+            name={this.quiz1.quizName}
+            description={this.quiz1.quizDescription}
             startQuiz={this.startQuiz}
           />
-        )
-        }
+        )}    
+        
       </main>
       <Footer/>
     </div>

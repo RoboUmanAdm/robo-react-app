@@ -5,6 +5,7 @@ export class TestQuestion extends Component {
         this.addAnswer = this.addAnswer.bind(this);
         this.state = {
             userAnswers: [],
+            time: props.time,
         };
     }
     
@@ -21,6 +22,20 @@ export class TestQuestion extends Component {
                 input.checked = this.state.userAnswers[this.props.questionId - 1] === input.value;
             });
         }
+        if(this.state.time <= 0){
+            this.props.stopQuiz(this.state.userAnswers);
+        }
+    }
+
+    componentDidMount() {
+        console.log(`TestQuestion mounted with time: ${this.props.time}`);
+        this.intervalId = setInterval(() => {
+            this.setState((prevState) => ({...prevState, time: prevState.time - 1}));
+        }, 1000);
+    }
+
+    componentWillUnmount() {
+        clearInterval(this.intervalId);
     }
 
     render() {
@@ -31,6 +46,7 @@ export class TestQuestion extends Component {
                 aria-labelledby={`question-title-${this.props.questionId}`}
             >
                 <div className="flex flex-col justify-between items-center gap-2">
+                    <p className="w-full text-lg font-bold text-left">Time remaining: <span className="font-extrabold italic text-red-700">{this.state.time}</span> seconds</p>
                     <progress
                       value={this.state.userAnswers.length}  
                       max={this.props.count}
@@ -40,12 +56,14 @@ export class TestQuestion extends Component {
                             <button 
                             className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
                             onClick={()=> this.props.previousQuestion()}
+                            disabled={this.props.questionId === 1}
                         >
                             Previous
                         </button>
                         <button 
                             className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
                             onClick={()=> this.props.nextQuestion()}
+                            disabled={this.props.questionId === this.props.count}
                         >
                             Next
                         </button>
@@ -62,7 +80,7 @@ export class TestQuestion extends Component {
                                 id={`question-${this.props.questionId}-answer-${index + 1}`}
                                 name={`question-${this.props.questionId}`}
                                 value={answer}
-                                className="mr-2 accent-violet-800"
+                                className="mr-2 accent-violet-800 form-check"
                                 onChange={this.addAnswer}
                             />
                             <label htmlFor={`question-${this.props.questionId}-answer-${index + 1}`}>{answer}</label>
@@ -70,7 +88,7 @@ export class TestQuestion extends Component {
                     ))}
                 </ul>
                 <div className="flex flex-row justify-between items-end">
-                    <button className="text-right w-fit bg-red-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-red-700 transition-all" type="button" onClick={()=> this.props.stopQuiz()}>Stop Quiz</button>
+                    <button className="text-right w-fit bg-red-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-red-700 transition-all" type="button" onClick={()=> this.props.stopQuiz(this.state.userAnswers)}>Stop Quiz</button>
                     <button className="text-right w-fit bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all" type="button">Submit answer</button>
                 </div>
                 </section>
