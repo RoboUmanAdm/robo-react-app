@@ -85,6 +85,7 @@ export class App extends Component {
             nextQuestion={this.nextQuestion}
             previousQuestion={this.previousQuestion}
             stopQuiz={this.stopQuiz}
+            count={this.quiz1.questions.length}
           />
         ) : (
           <StartQuiz

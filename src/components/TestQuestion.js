@@ -4,7 +4,7 @@ export class TestQuestion extends Component {
         super(props);
         this.addAnswer = this.addAnswer.bind(this);
         this.state = {
-            selectedAnswer: [],
+            userAnswers: [],
         };
     }
     
@@ -15,6 +15,14 @@ export class TestQuestion extends Component {
         });
     }
 
+    componentDidUpdate(prevProps) {
+        if (prevProps.questionId !== this.props.questionId) {
+            document.querySelectorAll(".form-check input").forEach((input) => {
+                input.checked = this.state.userAnswers[this.props.questionId - 1] === input.value;
+            });
+        }
+    }
+
     render() {
         return (
             <section 
@@ -22,19 +30,26 @@ export class TestQuestion extends Component {
                 my-10 bg-gray-300 rounded-xl p-4" 
                 aria-labelledby={`question-title-${this.props.questionId}`}
             >
-                <div className="flex flex-row justify-between items-center">
-                    <button 
-                        className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
-                        onClick={()=> this.props.previousQuestion()}
-                    >
-                        Previous
-                    </button>
-                    <button 
-                        className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
-                        onClick={()=> this.props.nextQuestion()}
-                    >
-                        Next
-                    </button>
+                <div className="flex flex-col justify-between items-center gap-2">
+                    <progress
+                      value={this.state.userAnswers.length}  
+                      max={this.props.count}
+                      className="w-full"
+                    ></progress>
+                    <div className="w-full flex flex-row justify-between items-center">
+                            <button 
+                            className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
+                            onClick={()=> this.props.previousQuestion()}
+                        >
+                            Previous
+                        </button>
+                        <button 
+                            className="bg-slate-500 px-2 py-1 rounded-xl text-white font-bold hover:bg-slate-700 transition-all"
+                            onClick={()=> this.props.nextQuestion()}
+                        >
+                            Next
+                        </button>
+                    </div>
                 </div>
                 <h2 className="text-center font-extrabold text-2xl" id={`question-title-${this.props.questionId}`}>
                     Question #{this.props.questionId}: {this.props.questionText}
@@ -48,6 +63,7 @@ export class TestQuestion extends Component {
                                 name={`question-${this.props.questionId}`}
                                 value={answer}
                                 className="mr-2 accent-violet-800"
+                                onChange={this.addAnswer}
                             />
                             <label htmlFor={`question-${this.props.questionId}-answer-${index + 1}`}>{answer}</label>
                         </li>
