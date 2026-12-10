@@ -1,22 +1,19 @@
-import React, {Component} from "react";
+import React from "react";
 
-export default class Header extends Component {
-    render() {
-        return (
-            <header>
-                <div className="flex flex-row 
-                justify-around items-center bg-indigo-900">
-                    <img
-                        className="h-40 rounded-3xl py-4"
-                        src={`${process.env.PUBLIC_URL}/image/Header_image.jpg`}
-                        alt="RoboQuiz logo"
-                    />
-                    <h1 className="text-white font-extrabold
-                        text-5xl hover:text-gray-200 hover:scale-110 transition-all">
-                        RoboQuiz
-                    </h1>
-                </div>
-            </header>
-        );
-    }
+export default function Header() {
+  return (
+    <header className="border-b border-white/10 bg-slate-950 text-white">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:px-6 lg:px-8">
+        <img
+          className="h-12 w-12 rounded-2xl object-cover shadow-lg shadow-indigo-950/30 sm:h-14 sm:w-14"
+          src={`${process.env.PUBLIC_URL}/image/Header_image.jpg`}
+          alt=""
+        />
+        <div>
+          <h1 className="text-xl font-black tracking-tight sm:text-2xl">RoboQuiz</h1>
+          <p className="text-xs font-medium text-slate-400 sm:text-sm">Навчайся. Перевіряй. Перемагай.</p>
+        </div>
+      </div>
+    </header>
+  );
 }
